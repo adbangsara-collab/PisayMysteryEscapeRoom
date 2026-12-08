@@ -88,7 +88,9 @@ def solve_current_puzzle():
             print("===== PUZZLE COMPLETED =====")
             print("The next puzzle is now available.")
         else:
-            print("===== ESCAPE SUCCESSFUL! =====")
-            print(f"Congratulations! You have successfully solved the puzzle")
+            print("====================================")
+            print("        ESCAPE SUCCESSFUL! ")
+            print("  You have unlocked the laboratory!")
+            print("====================================")
     else:
         print("Returning to main menu...")
