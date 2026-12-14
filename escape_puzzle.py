@@ -4,43 +4,38 @@ class EscapePuzzle(ABC):
 
   def __init__(self, puzzle_name, answer):
     self.puzzle_name = puzzle_name
-    self.answer = answer
+    self.__answer = str(answer)
+    self.__solved = False 
+    self.__attempts = 0
     answer = ""
 
   def __init__(self):
     self.solved = False
     self.attempts = 0
 
+  def get_status(self):
+    return self.__solved
 
-  def get_status():
+  def get_attempts(self):
+    return self.__attempts 
+
+  def is_correct(self, user_answer):
+    return user_answer == self.__answer
+
+  def mark_solved(self):
+    self.__solved = True
+
+  def record_attempt(self):
+    if self.__attempts < 3:
+      self.__attempts += 1
+
+  def is_locked_out(self):
+    return (not self.__solved) and (self.__attempts >= 3)
+
+  @abstractmethod 
+  def display_puzzle(self):
     pass
 
-  def get_attempts():
-    pass
-
-  def is_correct(user_answer):
-    pass
-
-  def mark_solved():
-    pass
-
-  def record_attempt():
-    pass
-
-  def is_locked_out():
-    pass
-
-
-#• get_status() – Return the puzzle's completion status.
-#• get_attempts() – Return the number of incorrect attempts.
-#• is_correct(user_answer) – Compare the submitted answer with the private correct answer.
-#• mark_solved() – Change the completion status to True.
-#• record_attempt() – Increase the incorrect attempt counter by one, without exceeding three.
-#• is_locked_out() – Return True when the puzzle is unsolved and has reached three incorrect attempts.
-
-#=====================================================================
-
-    
-
-    
-  
+  @abstractmethod
+  def check_answer(self, user_name):
+      pass  
