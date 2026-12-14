@@ -2,7 +2,7 @@ from escape_puzzle import EscapePuzzle
 
 class LogicPuzzle(EscapePuzzle):
     def __init__(self):
-        super().__init__("Logic Console", "15")
+        super().__init__("Logic Puzzle", "15")
 
     def display_puzzle(self):
         print("==== LOGIC CONSOLE ====")

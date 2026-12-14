@@ -7,12 +7,10 @@ class EscapePuzzle(ABC):
     self.__answer = str(answer)
     self.__solved = False 
     self.__attempts = 0
-    answer = ""
 
-  def __init__(self):
-    self.solved = False
-    self.attempts = 0
-
+  def get_name(self):
+    return self.puzzle_name
+  
   def get_status(self):
     return self.__solved
 

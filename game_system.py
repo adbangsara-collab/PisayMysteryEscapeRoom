@@ -41,10 +41,11 @@ def view_progress():
     found_first_unsolved = False
     num = 1
 
-    for puzzle in escape_puzzles:
+    for num, puzzle in enumerate(escape_puzzles, start=1):
         if puzzle.get_status():
             status = "SOLVED"
         elif not found_first_unsolved:
+            found_first_unsolved = True
             if puzzle.is_locked_out():
                 status = "SECURITY LOCKED"
             else:
@@ -52,8 +53,7 @@ def view_progress():
         else:
             status = "LOCKED"
 
-    print(f"Puzzle {num}: {puzzle.get_name()} - {status}")
-    num += 1
+        print(f"Puzzle {num}: {puzzle.get_name()} - {status}")
 
 def view_attempts():
     print("==== INCORRECT ATTEMPTS ====")
@@ -84,7 +84,7 @@ def solve_current_puzzle():
 
     if result:
         next_puzzle = get_current_puzzle()
-        if next_puzzle is None:
+        if next_puzzle is not None:
             print("===== PUZZLE COMPLETED =====")
             print("The next puzzle is now available.")
         else:
